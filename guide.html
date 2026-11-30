@@ -139,7 +139,7 @@ footer{background:var(--navy);color:#8FA6C8;padding:34px 20px 40px;font-size:13p
 <a href="#privacy" data-nav>Ваши данные и 152-ФЗ</a>
 <a href="#faq" data-nav>Частые вопросы</a>
 <div class="navgroup">Другие разделы</div>
-<span class="soon">Яхта и флот</span>
+<a href="yacht.html">Яхта и флот</a>
 <span class="soon">Экипаж и приглашения</span>
 <span class="soon">Поиск специалистов</span>
 <span class="soon">Уведомления</span>
@@ -482,6 +482,7 @@ search.addEventListener('keydown', e => {
 document.addEventListener('click', e => { if (!e.target.closest('.searchbox')) results.classList.remove('open'); });
 
 /* ═══ Подсветка текущего раздела при прокрутке ═══ */
+const links = Array.from(document.querySelectorAll('.sidenav a[data-nav]'));
 const secs = Array.from(document.querySelectorAll('.doc section[id]'));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => {
