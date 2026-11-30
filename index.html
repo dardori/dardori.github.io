@@ -314,17 +314,26 @@ footer a{color:var(--blue);text-decoration:none}
 
 <!-- ══════════ ПОДДЕРЖКА ══════════ -->
 <section id="support">
-  <div class="support">
-    <h2>Поддержать разработку</h2>
-    <p>DarDori разрабатывает один человек. Бесплатно, в свободное время, для яхтенного сообщества России. Если приложение сэкономило вашей команде время и нервы — вы можете поддержать разработку. Это добровольно: все функции останутся бесплатными для всех.</p>
-    <div class="qr-tile">
-      <img alt="QR-код для поддержки проекта" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQMAAACZOPi8AAAABlBMVEUKHjz///9hb9JBAAABGUlEQVR42u1ZQQ7DMAiz9v8/MyVgQ9ZD73Oo1KZRerHANhTxFrgnvE8gYz3X+/om3/ZufPAW/3QCBA154YTSE4+dHQIBRCd3bfHgPWvm4hGkj3PXlj+ikNh06swf1JfzstUXKUqlRGfHDkv+SLLQKkgmnvXyLBMqsC0e5M+hMeXO/PgD5I8BT7tURzwQTSShbEkiceTTLpg2Y1wb6m3zp/rd8MVj2A10YsiGWPoxLtT1N7Ea8mllQotNN7yu/pT97PBihY0nn2oQBKUJXPGACkQ1M8By7m9/6MRUb8kZVTTg0NBUX06lpYEPYzwA9LyjDVnAGg/lBOZU2RoPYDS2VTe+8/WjjzPmU3lSaJaK/pdr6z/u//174hFf+Xk4tAfZHBgAAAAASUVORK5CYII=">
-    </div>
-    <div class="btns">
-      <a class="btn" href="https://t.tb.ru/pm_short/obYTK5uPkO" target="_blank" rel="noopener">💙 Поддержать по ссылке</a>
-    </div>
-    <small>Поддержка — добровольное пожертвование на развитие проекта, не оплата услуг и не даёт дополнительных прав. Ежемесячный отчёт о полученных средствах публикуется в канале проекта.</small>
-  </div>
+<h2>Поддержать разработку</h2>
+<p class="sub">Приложение бесплатно для всех. Инфраструктура — нет.</p>
+<div class="card">
+<p>DarDori не продаёт подписки, не берёт комиссий и не делит функции на платные и бесплатные. Но за «бесплатно для пользователя» стоят конкретные счета:</p>
+<ul class="check">
+<li><b>Сервер и база данных в России</b> — аккаунты, яхты, команды, синхронизация;</li>
+<li><b>Хранилище фотографий</b> — медиа яхт с защитой и резервированием;</li>
+<li><b>Доставка писем</b> — коды подтверждения, входа и восстановления пароля;</li>
+<li><b>Домен, сертификаты, проверка сборок</b> — чтобы скачивание было безопасным.</li>
+</ul>
+<p><b>Все поступающие средства идут только на оплату этих ресурсов.</b> Покрытие этих расходов — вместе с выполнением требований законодательства РФ — и есть условие, при котором откроется публичное скачивание. Сумма, которая нужна проекту, — это стоимость инфраструктуры, а не прибыль.</p>
+<p>Поддержка не покупает привилегий: она делает приложение возможным для всех — включая тех, кто не заплатит никогда.</p>
+<div style="text-align:center;margin:16px 0">
+<img alt="QR-код для поддержки проекта" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQMAAACZOPi8AAAABlBMVEUKHjz///9hb9JBAAABGUlEQVR42u1ZQQ7DMAiz9v8/MyVgQ9ZD73Oo1KZRerHANhTxFrgnvE8gYz3X+/om3/ZufPAW/3QCBA154YTSE4+dHQIBRCd3bfHgPWvm4hGkj3PXlj+ikNh06swf1JfzstUXKUqlRGfHDkv+SLLQKkgmnvXyLBMqsC0e5M+hMeXO/PgD5I8BT7tURzwQTSShbEkiceTTLpg2Y1wb6m3zp/rd8MVj2A10YsiGWPoxLtT1N7Ea8mllQotNN7yu/pT97PBihY0nn2oQBKUJXPGACkQ1M8By7m9/6MRUb8kZVTTg0NBUX06lpYEPYzwA9LyjDVnAGg/lBOZU2RoPYDS2VTe+8/WjjzPmU3lSaJaK/pdr6z/u//174hFf+Xk4tAfZHBgAAAAASUVORK5CYII=" style="width:220px;max-width:70%;border-radius:12px">
+</div>
+<div class="btns">
+<a class="btn" href="https://t.tb.ru/pm_short/obYTK5uPkO" target="_blank" rel="noopener">💙 Поддержать по ссылке</a>
+</div>
+<small>Поддержка — добровольное пожертвование на развитие проекта (ст. 582 ГК РФ), не оплата услуг и не даёт дополнительных прав. Все функции остаются бесплатными для всех. Ежемесячный отчёт о полученных средствах публикуется в канале проекта.</small>
+</div>
 </section>
 
 <!-- ══════════ КОНТАКТЫ ══════════ -->
@@ -435,7 +444,7 @@ function initManualDownload(){
   overlay.innerHTML = `
 <div id="accessModal" role="dialog" aria-modal="true" aria-labelledby="amTitle">
 <h3 id="amTitle">Скачивание — по личному обращению</h3>
-<p>Публичная кнопка скачивания откроется, когда проект выполнит все требования законодательства РФ. Ориентир публичного запуска — 15 апреля 2027 года.</p>
+<p>Публичная кнопка скачивания откроется, когда проект выполнит требования законодательства РФ и закроет бюджет инфраструктуры: сервер, хранилище, доставка писем. Ориентир публичного запуска — 15 апреля 2027 года.</p>
 <p>Сейчас приложение доступно <b>по личному обращению к разработчику</b>: напишите, кто вы и какая у вас яхта или роль — и получите ссылку на установку и инструкцию. Пишет и отвечает один человек — разработчик проекта.</p>
 <div class="am-btns">
 <a class="am-btn" href="mailto:${email}?subject=${encodeURIComponent('Запрос доступа к DarDori (Android)')}">✉️ Написать на почту</a>
