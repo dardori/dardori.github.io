@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Яхта и флот — инструкция — DarDori</title>
+<meta name="description" content="Полная инструкция DarDori по разделу «Яхта»: создание яхты, поля карточки, фото и медиа, роли на яхте, матрица прав, команда и приглашения, редактирование, удаление по 152-ФЗ, работа без интернета.">
+<meta name="theme-color" content="#0A1E3C">
+<meta property="og:title" content="DarDori — инструкция: Яхта и флот">
+<meta property="og:description" content="Как создать яхту, как работают фото, кто что видит и кем управляет.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0072FF;--navy:#0A1E3C;--cyan:#35C4FF;--bg:#F4F8FC;--text:#1B2A41;--muted:#5B6B82;--r:20px;--owner:#B26A00;--captain:#0072FF;--assistant:#0E8F7E;--broker:#B0308F;--ok:#0E7A3D;--warn:#FFB020}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Golos Text',-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3,.brand{font-family:'Unbounded','Golos Text',sans-serif}
+a{color:var(--blue)}
+/* ── верхний бар ── */
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(160deg,#0A1E3C 0%,#0E2A52 55%,#0A4FA8 100%);color:#fff;box-shadow:0 2px 14px rgba(10,30,60,.25)}
+.topwrap{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-row{display:flex;align-items:center;gap:10px}
+.homelink{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+.homelink:hover{opacity:.92}
+.homelink:hover .brand{text-decoration:underline}
+.logo-box{width:38px;height:38px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
+.logo-box img{width:100%;height:100%;object-fit:cover}
+.brand{font-size:18px;font-weight:700}
+.doclabel{font-size:12px;color:#8FA6C8;display:block}
+.searchbox{position:relative;flex:1;min-width:180px;max-width:380px}
+.searchbox input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(53,196,255,.35);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-size:14px;outline:none}
+.searchbox input::placeholder{color:#8FA6C8}
+.searchbox input:focus{border-color:var(--cyan);background:rgba(255,255,255,.16)}
+#searchresults{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;width:380px;max-width:78vw;max-height:62vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(6,18,36,.5);z-index:70}
+#searchresults.open{display:block}
+.sr-item{display:block;padding:10px 14px;border-bottom:1px solid #EAF0F8;cursor:pointer;font-size:13px;color:var(--text);text-align:left}
+.sr-item:hover{background:#EAF3FF}
+.sr-item b{display:block;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sr-empty{padding:14px;color:var(--muted);font-size:13px}
+#searchresults mark{background:#FFE9A8;padding:0 2px;border-radius:3px}
+.hitflash{animation:hitflash 2.4s ease;border-radius:8px}
+@keyframes hitflash{0%,55%{background:#FFF3C4;box-shadow:0 0 0 6px #FFF3C4}100%{background:transparent;box-shadow:none}}
+.topbtn{display:inline-block;font-size:13px;font-weight:600;color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;border:1px solid rgba(53,196,255,.4);white-space:nowrap}
+.topbtn:hover{background:rgba(53,196,255,.15)}
+/* ── каркас ── */
+.layout{max-width:1200px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px}
+.layout>aside{align-self:stretch}
+.navtoggle{display:none;width:100%;margin-bottom:12px;padding:12px 16px;border-radius:12px;border:1px solid #C9D6E8;background:#fff;font:inherit;font-weight:600;color:var(--navy);cursor:pointer}
+.sidenav{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 2px 14px rgba(10,30,60,.06)}
+.navgroup{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 8px 6px}
+.navgroup:first-child{margin-top:2px}
+.sidenav a{display:block;padding:7px 10px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:14px}
+.sidenav a:hover{background:#EAF3FF;color:var(--blue)}
+.sidenav a.active{background:var(--blue);color:#fff}
+.sidenav .soon{display:block;padding:7px 10px;font-size:14px;color:#A7B3C4}
+.sidenav .soon::after{content:' · скоро';font-size:11px;color:#C3CCD8}
+/* ── контент ── */
+.doc{max-width:860px;min-width:0}
+.doc section{scroll-margin-top:86px;margin-bottom:46px}
+.doc h1{font-size:clamp(24px,5vw,32px);color:var(--navy);margin:6px 0 12px}
+.doc h2{font-size:clamp(19px,4vw,24px);color:var(--navy);margin-bottom:10px;padding-left:14px;border-left:4px solid var(--blue)}
+.doc h3{font-size:16px;color:var(--navy);margin:20px 0 8px}
+.doc p{margin-bottom:12px}
+.doc ul,.doc ol{margin:0 0 14px 22px}
+.doc li{margin-bottom:6px}
+.meta{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips a{font-size:13px;font-weight:600;color:var(--blue);background:#EAF3FF;border:1px solid #CFE2FF;padding:6px 12px;border-radius:999px;text-decoration:none}
+.chips a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 2px 14px rgba(10,30,60,.06);margin:14px 0}
+.tablewrap{overflow-x:auto;margin:14px 0;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th{background:#EAF3FF;color:var(--navy);text-align:left;padding:10px 12px;font-size:13px}
+td{padding:10px 12px;border-bottom:1px solid #E3ECF7;background:#fff;vertical-align:top}
+.matrix td.yes{color:var(--ok);font-weight:700}
+.matrix td.no{color:#A7B3C4}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.role{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff}
+.role.o{background:var(--owner)}.role.c{background:var(--captain)}.role.a{background:var(--assistant)}.role.b{background:var(--broker)}
+.steps{counter-reset:step;list-style:none;margin:0 0 14px}
+.steps>li{counter-increment:step;position:relative;padding:0 0 16px 46px}
+.steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tip{background:#EAF3FF;border-left:4px solid var(--blue);padding:12px 14px;border-radius:10px;margin:12px 0;font-size:14px}
+.warn{background:#FFF6E5;border-left:4px solid var(--warn);padding:12px 14px;border-radius:10px;margin:12px 0;font-size:14px}
+details{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(10,30,60,.05)}
+summary{font-weight:600;cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted);font-size:14px}
+h2.hlink,h3.hlink{cursor:pointer}
+h2.hlink:hover::after,h3.hlink:hover::after{content:' #';color:var(--cyan);font-weight:400}
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+.prevnext a{flex:1;min-width:220px;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--navy);font-weight:600;box-shadow:0 2px 10px rgba(10,30,60,.06);border:1px solid #E3ECF7}
+.prevnext a:hover{border-color:var(--blue);color:var(--blue)}
+.prevnext small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-bottom:2px}
+.prevnext .next{text-align:right}
+.prevnext .disabled{opacity:.55;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ── скроллбары в стиле проекта ── */
+.sidenav::-webkit-scrollbar,#searchresults::-webkit-scrollbar,.tablewrap::-webkit-scrollbar{width:8px;height:8px}
+.sidenav::-webkit-scrollbar-track,#searchresults::-webkit-scrollbar-track,.tablewrap::-webkit-scrollbar-track{background:#EAF0F8;border-radius:8px}
+.sidenav::-webkit-scrollbar-thumb,#searchresults::-webkit-scrollbar-thumb,.tablewrap::-webkit-scrollbar-thumb{background:var(--blue);border-radius:8px}
+.sidenav::-webkit-scrollbar-thumb:hover,#searchresults::-webkit-scrollbar-thumb:hover,.tablewrap::-webkit-scrollbar-thumb:hover{background:var(--navy)}
+/* ── подвал ── */
+footer{background:var(--navy);color:#8FA6C8;padding:34px 20px 40px;font-size:13px}
+.fwrap{max-width:1200px;margin:0 auto}
+.ftag{font-family:'Unbounded',sans-serif;color:#fff;font-size:15px;margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:16px 0}
+.fgrid b{color:#D7E6FA;display:block;margin-bottom:6px;font-size:13px}
+.fgrid a{color:var(--cyan);text-decoration:none;display:inline-block;margin-right:10px;line-height:1.9}
+.fbottom{border-top:1px solid rgba(143,166,200,.25);margin-top:18px;padding-top:14px}
+@media (max-width:960px){
+.layout{grid-template-columns:1fr}
+.navtoggle{display:block}
+.sidenav{display:none;position:static;max-height:none}
+.sidenav.open{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<div class="topwrap">
+<a class="logo-row homelink" href="index.html" title="На главную">
+<span class="logo-box">
+<img src="assets/logo.png" alt="" style="display:none" onload="this.style.display='block';this.nextElementSibling.style.display='none'" onerror="this.remove()">
+<span>⛵</span>
+</span>
+<span><span class="brand">DarDori</span><span class="doclabel">Инструкция по применению</span></span>
+</a>
+<div class="searchbox">
+<input id="docsearch" type="search" placeholder="Поиск по инструкции…" aria-label="Поиск по инструкции" autocomplete="off">
+<div id="searchresults"></div>
+</div>
+<a class="topbtn" href="index.html">← На главную</a>
+</div>
+</header>
+
+<div class="layout">
+
+<aside>
+<button class="navtoggle" id="navtoggle">☰ Разделы инструкции</button>
+<nav class="sidenav" id="sidenav">
+<div class="navgroup">Яхта и флот</div>
+<a href="#fleet" data-nav>Экран «Флот»</a>
+<a href="#who-can-create" data-nav>Кто может создать яхту</a>
+<a href="#create" data-nav>Создание яхты</a>
+<a href="#fields" data-nav>Поля карточки</a>
+<a href="#media" data-nav>Фото и медиа</a>
+<a href="#roles" data-nav>Роли: профиль и яхта</a>
+<a href="#rights" data-nav>Матрица прав</a>
+<a href="#visibility" data-nav>Видимость и изоляция</a>
+<a href="#team" data-nav>Команда и приглашения</a>
+<a href="#edit" data-nav>Редактирование яхты</a>
+<a href="#delete" data-nav>Удаление и архив</a>
+<a href="#sync" data-nav>Кэш, офлайн, синхронизация</a>
+<a href="#safety" data-nav>Безопасность и 152-ФЗ</a>
+<a href="#faq" data-nav>Частые вопросы</a>
+<a href="#next" data-nav>Что дальше</a>
+<div class="navgroup">Другие разделы</div>
+<a href="guide.html">Регистрация и вход</a>
+<span class="soon">Календарь и заказы</span>
+<span class="soon">Поиск специалистов</span>
+<span class="soon">Уведомления</span>
+</nav>
+</aside>
+
+<main class="doc" id="doc">
+
+<section id="yacht">
+<h1>Яхта и флот</h1>
+<p class="meta">Версия инструкции 1.0 · Обновлено 29.11.2026 · Актуально для бета-версии Android</p>
+<p>Этот раздел — полное описание работы с яхтой в DarDori: как создать яхту, что означает каждое поле карточки, как устроены фото и медиа, какие роли существуют на яхте, кто что видит и кем может управлять, как приглашать команду, редактировать и удалять яхту, и как всё это работает без интернета.</p>
+<p>Приложение находится в стадии бета-тестирования: участвуют только лица 18+, приложение предоставляется «как есть». Если что-то из описанного работает иначе — напишите в чат сообщества или на почту проекта, контакты в подвале страницы.</p>
+<div class="chips">
+<a href="#create">Создать яхту</a>
+<a href="#media">Фото и лица</a>
+<a href="#rights">Роли и права</a>
+<a href="#team">Приглашения</a>
+<a href="#delete">Удаление</a>
+<a href="#faq">Частые вопросы</a>
+</div>
+</section>
+
+<section id="fleet">
+<h2>Экран «Флот»</h2>
+<p>«Флот» — это список всех яхт, к которым у вас есть доступ: созданных вами и тех, куда вас пригласили в команду. Экран открывается мгновенно — данные читаются из локального кэша на телефоне, а сервер обновляет их в фоне.</p>
+<h3>Что показывает карточка яхты</h3>
+<ul>
+<li>фото-карусель с обложкой яхты;</li>
+<li>название и бортовой номер;</li>
+<li>длина, количество гостей, цена за час;</li>
+<li>категория плавсредства;</li>
+<li>локация: город, район, причал;</li>
+<li>краткое превью команды — только те роли, которые положено видеть именно вам.</li>
+</ul>
+<p>Тап по карточке открывает страницу яхты с полными данными и действиями. Кнопка «Обновить» и жест «потянуть вниз» принудительно синхронизируют данные с сервером.</p>
+<h3>Состояния экрана</h3>
+<ul>
+<li><b>Пустой флот.</b> Если яхт пока нет, приложение подскажет: создайте свою или примите приглашение в команду.</li>
+<li><b>Офлайн.</b> Сверху появляется оранжевая плашка: вы видите кэшированные данные, изменения будут отправлены при появлении сети.</li>
+<li><b>Индикатор синхронизации.</b> Зелёный — всё синхронизировано; оранжевый с цифрой — столько изменений ждут отправки; красный — ошибка или нет соединения.</li>
+<li><b>Архив.</b> Кнопка входа в архив появляется, когда в нём есть записи — в том числе если активных яхт не осталось совсем.</li>
+</ul>
+<div class="tip">Кнопка «Добавить» на экране «Флот» видна не всем: право создавать яхты зависит от вашей роли в профиле. Подробнее — в следующем разделе.</div>
+</section>
+
+<section id="who-can-create">
+<h2>Кто может создать яхту</h2>
+<p>Право создать яхту даёт <b>роль в профиле</b> (супер-роль), а не роль на конкретной яхте — ведь яхты ещё нет.</p>
+<div class="tablewrap">
+<table>
+<tr><th>Роль в профиле</th><th>Может создать яхту</th><th>Пояснение</th></tr>
+<tr><td><b>Судовладелец</b></td><td class="yes">да</td><td>Основной сценарий: владелец добавляет своё плавсредство.</td></tr>
+<tr><td><b>Капитан</b></td><td class="yes">да</td><td>Капитан может завести яхту, которой управляет.</td></tr>
+<tr><td><b>Брокер</b></td><td class="yes">да</td><td>Брокер может завести яхту для работы с заказами.</td></tr>
+<tr><td><b>Помощник</b></td><td class="no">нет</td><td>Чистый помощник не создаёт яхты — он присоединяется к существующей по приглашению. Кнопка «Добавить» не показывается.</td></tr>
+</table>
+</div>
+<p>Если у вас несколько ролей в профиле, достаточно одной из разрешающих. Роль помощника можно сочетать с ролью капитана или судовладельца — тогда право на создание появится.</p>
+<h3>Что происходит после создания</h3>
+<ul>
+<li>Создатель <b>автоматически становится Главным судовладельцем</b> этой яхты — запись о роли создаётся на сервере в момент создания яхты.</li>
+<li>Создатель сразу получает полный доступ: данные, фото, команда, приглашения, редактирование и удаление.</li>
+<li>Можно создать несколько яхт — все они появятся во «Флоте».</li>
+</ul>
+<div class="warn">В приложении действует защита от слишком частого создания яхт. Если создавать несколько подряд, приложение попросит подождать несколько секунд — это защита от спама и случайных дублей.</div>
+</section>
+
+<section id="create">
+<h2>Создание яхты: пошагово</h2>
+<ol class="steps">
+<li><b>Откройте «Флот» и нажмите «Добавить».</b> Кнопка видна, если ваша роль в профиле позволяет создание.</li>
+<li><b>Прочитайте правила создания.</b> При первом входе в режим создания приложение один раз показывает диалог: зачем нужны поля формы и что обязательно заполнять.</li>
+<li><b>Заполните секции формы.</b> Форма разбита на смысловые блоки: основная информация, технические характеристики, коммерческие параметры, локация, описание и медиафайлы. Обязательные поля отмечены звёздочкой.</li>
+<li><b>Добавьте фото.</b> Фото можно добавить сразу или позже. Приложение обработает их автоматически: сожмёт, конвертирует, предложит скрыть лица.</li>
+<li><b>Нажмите «Создать».</b> Кнопка активна только когда форма заполнена корректно. Во время отправки она показывает «Сохранение…» и полосу прогресса.</li>
+<li><b>Яхта появляется во «Флоте» мгновенно.</b> Экран закрывается сразу, а запись на сервере и загрузка фото продолжаются в фоне. Если сервер вернёт ошибку, временная запись исчезнет и придёт понятное сообщение.</li>
+<li><b>Пригласите команду.</b> Создатель уже Главный судовладелец — можно сразу приглашать капитана, помощников и брокеров.</li>
+</ol>
+<h3>Динамические справочники</h3>
+<p>Город, район и категория выбираются из справочников с автодополнением. Если вашего населённого пункта или категории нет в списке — просто введите название своими словами: запись будет создана в справочнике при сохранении формы. Ничего не блокируется из-за «неизвестного» города.</p>
+<h3>Проверка данных при вводе</h3>
+<ul>
+<li>Бортовой номер проверяется на уникальность в реальном времени: если такая яхта уже заведена, приложение сообщит «Яхта с таким бортовым номером уже существует».</li>
+<li>Длина и ширина проверяются на допустимые диапазоны.</li>
+<li>Описание имеет счётчик символов и жёсткий лимит.</li>
+<li>Фото проверяются на запрещённый контент и лица людей — без решения по лицам форма не отправится.</li>
+</ul>
+<div class="tip">Не дублируйте яхту, которая уже заведена другим судовладельцем. Попросите приглашение в команду — так у яхты будет один источник правды и одна команда.</div>
+</section>
+
+<section id="fields">
+<h2>Поля карточки яхты: полный справочник</h2>
+<div class="tablewrap">
+<table>
+<tr><th>Поле</th><th>Обязательность</th><th>Правила и пояснение</th></tr>
+<tr><td><b>Название</b></td><td>обязательно</td><td>2–100 символов. Отображается во «Флоте» и в приглашениях. Пример: «Мечта».</td></tr>
+<tr><td><b>Модель</b></td><td>необязательно</td><td>До 100 символов. Пример: Azimut 50.</td></tr>
+<tr><td><b>Бортовой номер</b></td><td>обязательно</td><td>Уникален в системе, 3–20 символов. Проверяется при вводе. По нему яхту нельзя задублировать.</td></tr>
+<tr><td><b>Длина</b></td><td>обязательно</td><td>В метрах, допустимый диапазон 0–200 м.</td></tr>
+<tr><td><b>Ширина</b></td><td>обязательно</td><td>В метрах, допустимый диапазон 0–50 м.</td></tr>
+<tr><td><b>Максимум гостей</b></td><td>по умолчанию 10</td><td>Сколько человек можно брать на борт.</td></tr>
+<tr><td><b>Категория</b></td><td>обязательно</td><td>Тип плавсредства из справочника. Можно добавить свою категорию.</td></tr>
+<tr><td><b>Минимум часов</b></td><td>по умолчанию 1</td><td>Минимальная длительность заказа.</td></tr>
+<tr><td><b>Цена за час</b></td><td>коммерческое поле</td><td>Используется в карточке и расчётах. Расчёты с клиентом происходят вне приложения.</td></tr>
+<tr><td><b>Город</b></td><td>обязательно</td><td>Справочник с автодополнением; можно ввести свой населённый пункт.</td></tr>
+<tr><td><b>Район</b></td><td>необязательно</td><td>Уточнение локации внутри города.</td></tr>
+<tr><td><b>Причал: название и номер</b></td><td>необязательно</td><td>Где стоит яхта. Пример: «Марина Сочи», место 12.</td></tr>
+<tr><td><b>Координаты</b></td><td>необязательно</td><td>Точная точка стоянки.</td></tr>
+<tr><td><b>Описание</b></td><td>обязательно</td><td>До 1000 символов, со счётчиком. Расскажите о яхте для команды и клиентов.</td></tr>
+<tr><td><b>Фото</b></td><td>необязательно</td><td>Рекомендуется: карточка с фото выглядит завершённой. Одно фото назначается обложкой.</td></tr>
+</table>
+</div>
+<p class="meta">Точный состав обязательных полей подсвечивается в самой форме звёздочкой — форма не даст отправить незаполненное обязательное поле.</p>
+</section>
+
+<section id="media">
+<h2>Фото и медиа</h2>
+<h3>Добавление и обработка</h3>
+<ul>
+<li>Фото добавляются из галереи или с камеры, можно выбрать несколько сразу.</li>
+<li>Приложение автоматически сжимает фото (до ~2 МБ) и конвертирует формат HEIC в JPEG — большие снимки с телефона не «съедают» трафик.</li>
+<li>Для фото доступен встроенный редактор: кадрирование, поворот, фильтры и скрытие лиц.</li>
+</ul>
+<h3>Защита людей и контента</h3>
+<ul>
+<li><b>Лица на фото.</b> Детектор находит лица и предлагает размытие. Решение принимаете вы: скрыть или оставить. Пока решение не принято, форма яхты не отправится — приложение напомнит «Примите решение по скрытию лиц на фото».</li>
+<li><b>Запрещённый контент.</b> Фото проверяются автоматически; запрещённые снимки блокируются с сообщением «Удалите запрещённые фото перед созданием яхты».</li>
+<li><b>Водяной знак.</b> На фото яхты наносится водяной знак DarDori.</li>
+</ul>
+<h3>Обложка и действия с фото</h3>
+<ul>
+<li><b>Сделать обложкой</b> — фото будет показано в карточке яхты во «Флоте». Обложка отмечается звёздочкой.</li>
+<li><b>Поделиться</b> — отправить фото в мессенджер или другое приложение.</li>
+<li><b>Удалить</b> — файл удаляется из хранилища, карточка обновляется.</li>
+<li><b>Полноэкранный просмотр</b> — листание фото на весь экран, поверх всех разделов приложения.</li>
+</ul>
+<h3>Загрузка и хранение</h3>
+<ul>
+<li>Фото загружаются в фоне после сохранения яхты. Экран не «висит» в ожидании загрузки.</li>
+<li>При обрыве связи фото попадают в очередь повторов и отправляются автоматически при появлении сети.</li>
+<li>Индикатор синхронизации показывает, сколько файлов ещё ждут отправки.</li>
+<li>Фото хранятся в защищённом хранилище; доступ к ним проверяется по роли на яхте. Ссылки строятся по токенам — угадать чужой файл нельзя.</li>
+<li>Если яхта удалена, «осиротевшие» записи в очереди загрузки очищаются автоматически.</li>
+</ul>
+<div class="tip">Видео яхты — в планах развития. Сейчас раздел медиа работает с фото; актуальный статус смотрите на шкале разработки на главной странице сайта.</div>
+</section>
+
+<section id="roles">
+<h2>Роли: профиль и яхта — в чём разница</h2>
+<p>В DarDori два уровня ролей, и их важно не путать.</p>
+<h3>Роли в профиле (супер-роли)</h3>
+<p>Это ваши направления деятельности в яхтенном мире: <b>Судовладелец, Капитан, Помощник, Брокер</b>. Можно выбрать несколько. Супер-роли используются для поиска специалистов в сообществе и дают право создать яхту (кроме чистого помощника). <b>Супер-роли не дают никаких прав на чужую яхту.</b></p>
+<h3>Роли на яхте</h3>
+<p>Это ваша роль в команде конкретного плавсредства. Именно она определяет, что вы видите и что можете делать на этой яхте.</p>
+<div class="legend">
+<span class="role o">Судовладелец</span>
+<span class="role c">Капитан</span>
+<span class="role a">Помощник</span>
+<span class="role b">Брокер</span>
+</div>
+<div class="tablewrap">
+<table>
+<tr><th>Роль на яхте</th><th>Основной статус</th><th>Смысл</th></tr>
+<tr><td><b>Судовладелец</b></td><td>Главный / дополнительный</td><td>Полные права на яхту. Главный судовладелец — «хозяин» яхты; создатель становится им автоматически.</td></tr>
+<tr><td><b>Капитан</b></td><td>Основной / дополнительный</td><td>Управляет яхтой в эксплуатации. Основной капитан additionally управляет помощниками и брокерами.</td></tr>
+<tr><td><b>Помощник</b></td><td>Основной / дополнительный</td><td>Помогает капитану в работе на борту.</td></tr>
+<tr><td><b>Брокер</b></td><td>без основного статуса</td><td>Работает с заказами и клиентами по этой яхте.</td></tr>
+</table>
+</div>
+<ul>
+<li>Основной статус отмечается <b>звёздочкой</b>: Главный судовладелец, Основной капитан, Основной помощник.</li>
+<li>Один человек может иметь <b>несколько ролей</b> на одной яхте.</li>
+<li>Статус «Главный судовладелец» можно передать другому участнику — через звёздочку в блоке команды.</li>
+<li>Права проверяются сервером при каждом действии, а не только прячутся в интерфейсе.</li>
+</ul>
+</section>
+
+<section id="rights">
+<h2>Матрица прав на яхте</h2>
+<p>Что может делать каждая роль. «Судовладелец» в таблице — и главный, и дополнительный; создатель яхты всегда главный.</p>
+<div class="tablewrap">
+<table class="matrix">
+<tr><th>Действие</th><th>Судовладелец</th><th>Основной капитан</th><th>Капитан</th><th>Помощник</th><th>Брокер</th></tr>
+<tr><td>Видеть яхту и фото</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>Редактировать данные яхты</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Удалить яхту</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Приглашать судовладельцев и капитанов</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Приглашать помощников и брокеров</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Назначать «Основного», передавать «Главного»</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Удалять участников</td><td class="yes">любого</td><td class="yes">помощников и брокеров</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Выйти из команды самостоятельно</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+</table>
+</div>
+<h3>Рычаги управления в блоке «Команда»</h3>
+<ul>
+<li><b>Плюс</b> напротив роли — добавить участника или управлять списком этой роли.</li>
+<li><b>Звёздочка</b> напротив человека — назначить Основным или передать статус Главного.</li>
+<li><b>Корзина</b> — удалить человека из конкретной роли; остальные его роли на яхте сохраняются.</li>
+<li><b>«Добавить себя»</b> — доступно по тем же правам, что и приглашение.</li>
+</ul>
+<div class="tip">Рычаги показываются только тем, кому право дано матрицей. Но даже если действие как-то окажется доступно, сервер перепроверит права и отклонит операцию без прав.</div>
+</section>
+
+<section id="visibility">
+<h2>Видимость и ролевая изоляция</h2>
+<p>Каждая роль видит на яхте только то, что нужно ей для работы. Это называется ролевой изоляцией и работает автоматически.</p>
+<ul>
+<li><b>Карточка во «Флоте»</b> показывает краткое превью команды. <b>Страница яхты</b> показывает полный блок команды в объёме, положенном вашей роли.</li>
+<li><b>Судовладелец</b> видит все данные яхты, всю команду и все рычаги управления.</li>
+<li><b>Капитан</b> видит данные яхты и команду с акцентом на помощников и брокеров; основной капитан ими управляет.</li>
+<li><b>Помощник</b> видит operational-информацию и контакты тех, с кем работает на борту.</li>
+<li><b>Брокер</b> видит карточку для предложения клиенту: фото, описание, локацию, цену и контакты для связи.</li>
+<li><b>Супер-роли профиля не влияют</b> на видимость чужой яхты: доступ даёт только роль на этой яхте.</li>
+</ul>
+<h3>Кто видит яхту вообще</h3>
+<ul>
+<li>Яхту видят только участники её команды — в объёме своих ролей.</li>
+<li>Посторонний человек, даже зная ссылку, не получит данные: доступ проверяется на сервере.</li>
+<li>Кандидат по приглашению видит <b>публичное превью яхты</b>: фото, название, категорию, город и кто пригласил — чтобы принять решение до вступления в команду.</li>
+</ul>
+</section>
+
+<section id="team">
+<h2>Команда и приглашения</h2>
+<h3>Три пути добавить человека</h3>
+<p>Шторка «Пригласить» на странице яхты предлагает три варианта:</p>
+<ol>
+<li><b>Выбрать из команды яхты</b> — внутренний трансфер, если человек уже участник.</li>
+<li><b>Найти в сообществе</b> — биржа специалистов по роли и городу. В выдаче только те, кто включил видимость профиля в поиске.</li>
+<li><b>Пригласить нового</b> — омниканальное приглашение: QR-код, мессенджеры, email.</li>
+</ol>
+<h3>Приглашение нового участника</h3>
+<ol class="steps">
+<li>Выберите роль и статус приглашаемого: основной или дополнительный.</li>
+<li>Выберите канал доставки: QR-код, мессенджер или email.</li>
+<li>Приложение создаёт <b>одноразовый код приглашения</b> со сроком действия <b>7 дней</b> и формирует карточку-приглашение: фото яхты, название, категория, город, ваша роль и QR-код.</li>
+<li>Отправьте карточку картинкой в мессенджер или письмом на почту.</li>
+<li>Если у кандидата нет приложения — сначала скачает и зарегистрируется, затем отсканирует QR-код или перейдёт по ссылке.</li>
+<li>Кандидат видит превью яхты и официальное сообщение приглашения, нажимает «Принять» — и попадает в команду. Яхта появляется у него во «Флоте».</li>
+</ol>
+<h3>Приглашение из сообщества</h3>
+<ul>
+<li>Внутреннее приглашение кандидату из поиска действует <b>3 дня</b>.</li>
+<li>Кандидат появляется в команде со статусом «ожидает решения».</li>
+<li>Приглашение можно <b>отозвать</b> из карточки участника, если у вас есть право.</li>
+</ul>
+<h3>Выход, удаление и жалобы</h3>
+<ul>
+<li><b>Выйти из команды</b> может любой участник самостоятельно и в любой момент.</li>
+<li><b>Удалить участника</b> может судовладелец (любого) или основной капитан (помощников и брокеров) — с подтверждением.</li>
+<li><b>Жалоба на участника</b> — отдельная процедура: заявление уходит на модерацию. Жалоба <b>не удаляет</b> человека из команды и не блокирует его автоматически.</li>
+<li>Все действия с командой фиксируются в журнале аудита.</li>
+</ul>
+</section>
+
+<section id="edit">
+<h2>Редактирование яхты</h2>
+<p>Редактировать яхту может <b>любой судовладелец этой яхты и её создатель</b>. Остальные роли видят данные, но не меняют их.</p>
+<h3>Что можно менять</h3>
+<ul>
+<li>основную информацию, технические характеристики и коммерческие параметры;</li>
+<li>локацию: город, район, причал, координаты;</li>
+<li>описание;</li>
+<li>фото: добавлять, удалять, менять обложку, редактировать.</li>
+</ul>
+<h3>Защита от одновременного редактирования</h3>
+<p>Если два судовладельца редактируют яхту одновременно, приложение не даст одному перезаписать изменения другого. При сохранении проверяется, не изменилась ли яхта на сервере с момента открытия формы. Если изменилась — приложение сообщит об этом и обновит данные, чтобы вы редактировали актуальную версию.</p>
+<h3>Как сохраняется</h3>
+<p>Изменения сначала мгновенно применяются в локальном кэше — экран не ждёт сервер. Затем запрос уходит в базу в фоне; индикатор синхронизации показывает статус. При ошибке приложение вернёт прежние данные и покажет сообщение.</p>
+</section>
+
+<section id="delete">
+<h2>Удаление яхты и архив</h2>
+<h3>Удалить яхту</h3>
+<p>Удаление доступно судовладельцу яхты и запускает трёхшаговую процедуру:</p>
+<ol class="steps">
+<li><b>Подтверждение намерения.</b> Приложение предупреждает: действие нельзя отменить.</li>
+<li><b>Юридическое согласие по 152-ФЗ.</b> Чекбокс согласия на анонимизацию и удаление данных.</li>
+<li><b>Выполнение.</b> Полноэкранный индикатор прогресса: запись анонимизируется и удаляется, фото удаляются из хранилища, событие фиксируется в журнале аудита.</li>
+</ol>
+<div class="warn">Удаление яхты необратимо. Восстановить яхту, её фото и данные после удаления невозможно.</div>
+<h3>Архив</h3>
+<p>Удалённые яхты попадают в архив в обезличенном виде. Кнопка входа в архив появляется на экране «Флот», когда в архиве есть записи — в том числе если активных яхт не осталось совсем.</p>
+<h3>«Удалить яхту из памяти» — для участника</h3>
+<p>Если вы участник команды, а не судовладелец, вы можете убрать яхту из своего списка: запись о вашем участии удаляется безвозвратно. Сама яхта, её данные и остальная команда при этом <b>не удаляются</b> — это действие только про ваш список.</p>
+</section>
+
+<section id="sync">
+<h2>Кэш, офлайн и синхронизация</h2>
+<p>DarDori построен по принципу «сначала кэш»: данные открываются мгновенно из памяти телефона, а сервер обновляет их в фоне. Это сделано для экипажей, которые находятся в море или на рейде без устойчивой связи.</p>
+<ul>
+<li><b>Мгновенное открытие.</b> «Флот» и карточки яхт читаются из локального кэша без ожидания сети.</li>
+<li><b>Офлайн-режим.</b> Без сети вы видите кэшированные данные; сверху появляется оранжевая плашка.</li>
+<li><b>Очередь изменений.</b> Созданные и изменённые данные складываются в очередь и отправляются автоматически при появлении соединения.</li>
+<li><b>Очередь фото.</b> Недоотправленные фото повторяются автоматически; если яхта удалена, осиротевшие записи очищаются.</li>
+<li><b>Индикатор синхронизации.</b> Зелёный — всё синхронизировано; оранжевый с цифрой — столько изменений ждут отправки; красный — ошибка или нет сети.</li>
+<li><b>Обновление.</b> Кнопка «Обновить» и жест «потянуть вниз» принудительно синхронизируют данные.</li>
+</ul>
+<div class="tip">Обновления приложения устанавливаются поверх, с той же страницы сайта — аккаунт, яхты и команда сохраняются.</div>
+</section>
+
+<section id="safety">
+<h2>Безопасность и 152-ФЗ для яхты</h2>
+<ul>
+<li><b>Проверка прав на сервере.</b> Каждый запрос к данным яхты проверяет вашу роль на этой яхте. Спрятать кнопку недостаточно — сервер отклонит операцию без прав.</li>
+<li><b>Журнал аудита.</b> Создание, изменение, удаление яхты и действия с командой фиксируются в журнале.</li>
+<li><b>Маскирование в логах.</b> Персональные данные и коды приглашений в технических журналах маскируются.</li>
+<li><b>Защита фото.</b> Водяной знак, предложение скрыть лица, блокировка запрещённого контента.</li>
+<li><b>Права на контент.</b> Добавляя яхту, вы подтверждаете законные основания (право собственности или управления) и достоверность данных — это зафиксировано в оферте.</li>
+<li><b>Право на забвение.</b> Удаление яхты выполняется через анонимизацию по 152-ФЗ, фото удаляются из хранилища.</li>
+</ul>
+<p><a href="privacy.html">Политика конфиденциальности</a> · <a href="guide.html#privacy">Ваши данные и 152-ФЗ — в разделе «Регистрация и вход»</a></p>
+</section>
+
+<section id="faq">
+<h2>Частые вопросы</h2>
+<details><summary>Я помощник — почему нет кнопки «Добавить»?</summary><p>Чистая роль помощника в профиле не даёт права создавать яхты. Попросите приглашение в команду существующей яхты или добавьте в профиле роль капитана, судовладельца или брокера.</p></details>
+<details><summary>Бортовой номер уже существует — что делать?</summary><p>Бортовой номер уникален. Если вашу яхту уже завёл другой судовладелец, попросите приглашение в команду — не создавайте дубль. Так у яхты будет одна команда и один источник правды.</p></details>
+<details><summary>Можно ли создать несколько яхт?</summary><p>Да. Все созданные яхты и яхты, куда вас пригласили, отображаются во «Флоте».</p></details>
+<details><summary>Почему яхта появилась сразу, а фото грузятся позже?</summary><p>Приложение сначала мгновенно показывает яхту из локального кэша, а запись на сервере и загрузка фото идут в фоне. Это чтобы экран не «висел» в ожидании сети.</p></details>
+<details><summary>Что значит оранжевый индикатор с цифрой?</summary><p>Столько изменений или файлов ждут отправки на сервер. При появлении сети они отправятся автоматически, индикатор станет зелёным.</p></details>
+<details><summary>Можно ли пользоваться яхтой в море без интернета?</summary><p>Да. «Флот» и карточки открываются из кэша, изменения складываются в очередь и отправятся при появлении связи.</p></details>
+<details><summary>Кто видит мою яхту?</summary><p>Только участники команды — в объёме своих ролей. Посторонний не получит данные даже по ссылке. Кандидат по приглашению видит лишь публичное превью: фото, название, категорию, город и кто пригласил.</p></details>
+<details><summary>Два судовладельца редактируют яхту одновременно — что будет?</summary><p>Приложение проверит, не изменилась ли яхта на сервере, и не даст перезаписать чужие изменения: сообщит и обновит данные до актуальной версии.</p></details>
+<details><summary>Как передать яхту другому человеку?</summary><p>Назначьте его судовладельцем в блоке команды, затем передайте статус «Главный судовладелец» через звёздочку.</p></details>
+<details><summary>Удалил яхту — можно восстановить?</summary><p>Нет. Удаление выполняется через анонимизацию по 152-ФЗ и необратимо: данные и фото восстановить невозможно.</p></details>
+<details><summary>Почему фото требует «принять решение по лицам»?</summary><p>Это защита людей, попавших в кадр. Детектор находит лица и предлагает размытие; решение принимаете вы. Без решения форма не отправится.</p></details>
+<details><summary>Чем роль в профиле отличается от роли на яхте?</summary><p>Роль в профиле — ваше направление в сообществе и право создать яхту. Роль на яхте — ваши права в команде конкретного плавсредства. Супер-роли профиля не дают прав на чужую яхту.</p></details>
+</section>
+
+<section id="next">
+<h2>Что дальше</h2>
+<p>Раздел «Яхта» развивается. В планах, по мере готовности:</p>
+<ul>
+<li>видео яхты в медиа-разделе;</li>
+<li>PDF-документы о яхте для клиента: технические характеристики, правила безопасности, комплектация;</li>
+<li>заказы и календарь занятости яхты;</li>
+<li>отчёты и статистика по яхте.</li>
+</ul>
+<p>Актуальный статус — на шкале разработки на <a href="index.html#roadmap">главной странице сайта</a>. Обсуждение и идеи — в <a href="https://t.me/dardori_chat" target="_blank" rel="noopener">чате сообщества</a>.</p>
+<div class="prevnext">
+<a href="guide.html"><small>Предыдущий раздел</small>← Регистрация и вход</a>
+<a class="next disabled" href="#"><small>Следующий раздел</small>Календарь и заказы — скоро →</a>
+</div>
+</section>
+
+</main>
+</div>
+
+<div id="toast">Ссылка скопирована</div>
+
+<footer>
+<div class="fwrap">
+<div class="ftag">Одно море. Много историй.</div>
+<div class="fgrid">
+<div><b>DarDori</b>© 2026–2027 · Открытая бета-версия<br>Публичный запуск — ориентировочно 15 апреля 2027<br>Финансовых операций в приложении нет</div>
+<div><b>Документы</b><a href="privacy.html">Политика конфиденциальности</a><br>Условия использования · Публичная оферта · 18+ — готовятся к публикации</div>
+<div><b>Связь</b><a href="https://max.ru/channel_dardori" target="_blank" rel="noopener">Канал в MAX</a><a href="https://t.me/dardori_app" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/dardori_chat" target="_blank" rel="noopener">Чат сообщества</a><a class="email-link" href="#">почта</a></div>
+<div><b>Инструкция</b><a class="email-link-err" href="#">Нашли ошибку? Напишите нам</a><br>Раздел «Яхта и флот» · версия 1.0 · 29.11.2026</div>
+</div>
+<div class="fbottom">Сообщество профессионалов яхтенного туризма России · <a href="index.html" style="color:var(--cyan)">dardori — на главную</a></div>
+</div>
+</footer>
+
+<script>
+/* ═══ Почта собирается скриптом — спамеры не найдут её в HTML ═══ */
+const EMAIL_USER = 'dardoricompany';
+const EMAIL_DOMAIN = 'gmail.com';
+const email = EMAIL_USER + '@' + EMAIL_DOMAIN;
+document.querySelectorAll('.email-link').forEach(a => { a.href = 'mailto:' + email; a.textContent = email; });
+document.querySelectorAll('.email-link-err').forEach(a => { a.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Ошибка в инструкции DarDori — Яхта'); });
+
+/* ═══ Полнотекстовый поиск по инструкции ═══ */
+const search = document.getElementById('docsearch');
+const results = document.getElementById('searchresults');
+const docRoot = document.getElementById('doc');
+const blocks = Array.from(docRoot.querySelectorAll('h1,h2,h3,p,li,td,summary'))
+  .filter(b => b.textContent.trim().length > 3);
+
+function secTitle(el){
+  const sec = el.closest('section[id]');
+  if (!sec) return 'Инструкция';
+  const h = sec.querySelector('h1,h2');
+  return h ? h.textContent.trim() : 'Инструкция';
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function runSearch(){
+  results.innerHTML = '';
+  const q = search.value.trim();
+  if (q.length < 2){ results.classList.remove('open'); return; }
+  const ql = q.toLowerCase();
+  const hits = blocks.filter(b => b.textContent.toLowerCase().includes(ql));
+  if (!hits.length){
+    results.innerHTML = '<div class="sr-empty">Ничего не найдено по запросу «' + esc(q) + '»</div>';
+    results.classList.add('open'); return;
+  }
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi');
+  hits.slice(0, 12).forEach(el => {
+    const t = el.textContent;
+    const i = t.toLowerCase().indexOf(ql);
+    const start = Math.max(0, i - 30);
+    const snip = (start > 0 ? '…' : '') + t.substr(start, 90) + (t.length > start + 90 ? '…' : '');
+    const item = document.createElement('div');
+    item.className = 'sr-item';
+    item.innerHTML = '<b>' + esc(secTitle(el)) + '</b>' + esc(snip).replace(re, m => '<mark>' + m + '</mark>');
+    item.addEventListener('click', () => {
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      results.classList.remove('open');
+      el.classList.add('hitflash');
+      setTimeout(() => el.classList.remove('hitflash'), 2500);
+    });
+    results.appendChild(item);
+  });
+  results.classList.add('open');
+}
+let searchTimer;
+search.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 150); });
+search.addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ const f = results.querySelector('.sr-item'); if (f) f.click(); }
+  if (e.key === 'Escape'){ results.classList.remove('open'); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('.searchbox')) results.classList.remove('open'); });
+
+/* ═══ Подсветка текущего раздела при прокрутке ═══ */
+const links = Array.from(document.querySelectorAll('.sidenav a[data-nav]'));
+const secs = Array.from(document.querySelectorAll('.doc section[id]'));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => {
+    es.forEach(x => {
+      if (!x.isIntersecting) return;
+      const a = links.find(l => l.getAttribute('href') === '#' + x.target.id);
+      links.forEach(l => l.classList.remove('active'));
+      if (a) a.classList.add('active');
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(s => io.observe(s));
+}
+
+/* ═══ Клик по заголовку — скопировать ссылку на раздел ═══ */
+const toast = document.getElementById('toast');
+document.querySelectorAll('.doc h2, .doc h3').forEach(h => {
+  const sec = h.closest('section[id]');
+  if (!sec) return;
+  h.classList.add('hlink');
+  h.title = 'Скопировать ссылку на раздел';
+  h.addEventListener('click', () => {
+    const url = location.origin + location.pathname + '#' + sec.id;
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1600);
+  });
+});
+
+/* ═══ Мобильное меню ═══ */
+document.getElementById('navtoggle').addEventListener('click', () => {
+  document.getElementById('sidenav').classList.toggle('open');
+});
+</script>
+</body>
+</html>
