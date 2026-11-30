@@ -110,7 +110,7 @@ footer a{color:var(--blue);text-decoration:none}
     <div class="btns">
       <a id="downloadBtn" class="btn btn-big" href="#">Проверяем релиз…</a>
       <div id="releaseMeta" class="meta"></div>
-      <noscript><p class="meta">Включите JavaScript или скачайте APK в разделе Releases на GitHub.</p></noscript>
+      <noscript><p class="meta">Включите JavaScript — или напишите разработчику в чат сообщества: t.me/dardori_chat</p></noscript>
       <a class="btn ghost" href="#roadmap" style="background:transparent;color:#fff;border-color:#35C4FF">Что уже готово ↓</a>
     </div>
   </div>
@@ -352,8 +352,13 @@ footer a{color:var(--blue);text-decoration:none}
 
 <script>
 /* ═══ НАСТРОЙКИ: меняйте только здесь ═══ */
-const EMAIL_USER = 'dardoricompany';   // ← часть почты до @
-const EMAIL_DOMAIN = 'gmail.com';      // ← часть почты после @
+const EMAIL_USER = 'dardoricompany'; // ← часть почты до @
+const EMAIL_DOMAIN = 'gmail.com'; // ← часть почты после @
+
+/* ═══ РЕЖИМ СКАЧИВАНИЯ ═══
+   'manual' — кнопка не скачивает: по клику окно «по личному обращению к разработчику».
+   'auto'   — прежнее поведение: кнопка ведёт на APK из Releases. */
+const DOWNLOAD_MODE = 'manual';
 
 /* ═══ Автоопределение адреса GitHub (работает при любом имени аккаунта/репозитория) ═══ */
 const host = location.hostname;
@@ -368,11 +373,12 @@ document.getElementById('releasesLink').href = REPO_URL + '/releases';
 const email = EMAIL_USER + '@' + EMAIL_DOMAIN;
 document.querySelectorAll('.email-link').forEach(a => { a.href = 'mailto:' + email; a.textContent = email; });
 
-/* ═══ Кнопка скачивания: сама активируется после первого релиза ═══ */
+/* ═══ Кнопка скачивания: режимы manual / auto ═══ */
 const btn = document.getElementById('downloadBtn');
 const meta = document.getElementById('releaseMeta');
-fetch('https://api.github.com/repos/' + GH_USER + '/' + GH_REPO + '/releases/latest')
-  .then(r => {
+
+function initAutoDownload(){
+  fetch('https://api.github.com/repos/' + GH_USER + '/' + GH_REPO + '/releases/latest').then(r => {
     if (r.status === 404) {
       btn.textContent = 'Первый релиз скоро';
       btn.classList.add('btn-soon');
@@ -382,23 +388,72 @@ fetch('https://api.github.com/repos/' + GH_USER + '/' + GH_REPO + '/releases/lat
     }
     if (!r.ok) throw 0;
     return r.json();
-  })
-  .then(d => {
+  }).then(d => {
     if (!d) return;
-    const a = (d.assets || []).find(x => x.name === 'dardori.apk') || (d.assets || []).find(x => x.name.endsWith('.apk'));
+    const a = (d.assets||[]).find(x => x.name === 'dardori.apk') || (d.assets||[]).find(x => x.name.endsWith('.apk'));
     btn.textContent = 'Скачать для Android';
     btn.href = APK_URL;
     const m = ['Версия ' + d.tag_name];
-    if (a) { m.push((a.size / 1048576).toFixed(1) + ' МБ'); m.push('скачано ' + a.download_count + ' раз'); }
+    if (a) { m.push((a.size/1048576).toFixed(1) + ' МБ'); m.push('скачано ' + a.download_count + ' раз'); }
     meta.textContent = m.join(' · ');
-    const sha = (d.body || '').match(/SHA-?256[:\s]+([a-f0-9]{64})/i);
+    const sha = (d.body||'').match(/SHA-?256[:\s]+([a-f0-9]{64})/i);
     if (sha) document.getElementById('shaLine').textContent = 'SHA-256: ' + sha[1];
-  })
-  .catch(() => {
+  }).catch(() => {
     btn.textContent = 'Скачать для Android';
     btn.href = APK_URL;
     meta.textContent = 'Файл — в разделе Releases на GitHub';
   });
+}
+
+function initManualDownload(){
+  btn.textContent = 'Скачать для Android';
+  btn.href = '#';
+  btn.classList.add('btn-manual');
+  btn.setAttribute('aria-haspopup', 'dialog');
+  meta.textContent = 'Доступ — по личному обращению к разработчику';
+
+  const style = document.createElement('style');
+  style.textContent = `
+.btn-manual{opacity:.75;filter:saturate(.7);cursor:pointer}
+.btn-manual::after{content:' 🔒';font-size:.8em}
+#accessOverlay{position:fixed;inset:0;background:rgba(6,18,36,.72);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+#accessOverlay.open{display:flex}
+#accessModal{background:#fff;color:#1B2A41;border-radius:20px;max-width:520px;width:100%;padding:28px;box-shadow:0 24px 70px rgba(6,18,36,.5);font-family:'Golos Text',sans-serif;max-height:86vh;overflow:auto}
+#accessModal h3{font-family:'Unbounded','Golos Text',sans-serif;color:#0A1E3C;font-size:20px;margin:0 0 12px}
+#accessModal p{margin:0 0 12px;font-size:15px;line-height:1.6}
+#accessModal .am-note{font-size:13px;color:#5B6B82}
+#accessModal .am-btns{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+#accessModal .am-btn{display:block;text-align:center;background:#0072FF;color:#fff;text-decoration:none;padding:13px 18px;border-radius:12px;font-weight:600}
+#accessModal .am-btn.ghost{background:#EAF3FF;color:#0072FF}
+#accessModal .am-close{width:100%;background:none;border:1px solid #C9D6E8;color:#5B6B82;padding:11px;border-radius:12px;font:inherit;cursor:pointer}
+#accessModal .am-close:hover{border-color:#0072FF;color:#0072FF}
+`;
+  document.head.appendChild(style);
+
+  const overlay = document.createElement('div');
+  overlay.id = 'accessOverlay';
+  overlay.innerHTML = `
+<div id="accessModal" role="dialog" aria-modal="true" aria-labelledby="amTitle">
+<h3 id="amTitle">Скачивание — по личному обращению</h3>
+<p>Публичная кнопка скачивания откроется, когда проект выполнит все требования законодательства РФ. Ориентир публичного запуска — 15 апреля 2027 года.</p>
+<p>Сейчас приложение доступно <b>по личному обращению к разработчику</b>: напишите, кто вы и какая у вас яхта или роль — и получите ссылку на установку и инструкцию. Пишет и отвечает один человек — разработчик проекта.</p>
+<div class="am-btns">
+<a class="am-btn" href="mailto:${email}?subject=${encodeURIComponent('Запрос доступа к DarDori (Android)')}">✉️ Написать на почту</a>
+<a class="am-btn ghost" href="https://t.me/dardori_chat" target="_blank" rel="noopener">💬 Чат сообщества в Telegram</a>
+</div>
+<p class="am-note">Тестирование добровольное и бесплатное, для лиц 18+. Финансовых операций внутри приложения нет.</p>
+<button class="am-close" type="button">Понятно, закрыть</button>
+</div>`;
+  document.body.appendChild(overlay);
+
+  const close = () => overlay.classList.remove('open');
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  overlay.querySelector('.am-close').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  btn.addEventListener('click', e => { e.preventDefault(); overlay.classList.add('open'); });
+}
+
+if (DOWNLOAD_MODE === 'manual') { initManualDownload(); } else { initAutoDownload(); }
 
 /* ═══ Ссылка на презентацию: активируется, когда загрузите PDF в files/ ═══ */
 let presReady = false;
