@@ -95,6 +95,12 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 footer a{display:flex;align-items:center;min-height:48px;color:var(--sea);text-decoration:none;border-bottom:1px solid var(--line)}
 footer a:hover{color:var(--shallows)}
 footer span{display:block;margin-top:12px;font-size:13.5px}
+.say{position:relative;margin:12px 0;padding:12px 16px 12px 46px;border-radius:12px;background:var(--foam);border:1px solid var(--line);font-size:16px}
+.say::before{content:"\201C";position:absolute;left:14px;top:4px;font-size:34px;line-height:1;color:var(--sea);font-weight:800}
+.say.bad{background:rgba(226,61,46,.07);border-color:rgba(226,61,46,.28)}
+.say.bad::before{content:"\2715";font-size:17px;top:14px;color:var(--signal)}
+.say b{color:var(--sea)}
+.say.bad b{color:var(--signal)}
 
 @media print{
   header.top,details.nav,.toc,footer a{display:none}
