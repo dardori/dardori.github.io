@@ -108,3 +108,12 @@ footer span{display:block;margin-top:12px;font-size:13.5px}
   body::before{display:none}
   .note,.warn,.danger,.go,.info,.ctx{border:1px solid #999;background:#fff}
 }
+
+:root{--zebra:rgba(11,31,51,.03)}
+@media (prefers-color-scheme:dark){:root{--zebra:rgba(159,177,193,.045)}}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.tbl caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--mut);padding-bottom:8px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--foam);font-weight:650}
+.tbl tbody tr:nth-child(even){background:var(--zebra)}
+.tbl td:first-child{font-weight:600}
