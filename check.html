@@ -141,7 +141,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function textOf(html){
   const d=new DOMParser().parseFromString(html,'text/html');
   d.querySelectorAll('script,style').forEach(n=>n.remove());
-  return d.body?d.body.textContent:'';
+  return (d.body?d.body.textContent:'').replace(/\s+/g,' ');
 }
 function counts(){
   const t=results.length,d=results.filter(r=>r.done).length,
