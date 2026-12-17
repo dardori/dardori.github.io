@@ -174,3 +174,78 @@ h2.alarm{border-left-color:var(--signal)}
 .seq li{counter-increment:q;position:relative;padding:10px 0 10px 40px;border-bottom:1px dashed var(--line);font-size:15.5px}
 .seq li:last-child{border-bottom:0}
 .seq li::before{content:counter(q);position:absolute;left:0;top:10px;width:25px;height:25px;border-radius:50%;background:var(--sea);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* ===== Хаб документов ===== */
+.hub-wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hero{position:relative;overflow:hidden;background:var(--hull);color:#EAF2F8;padding:34px 0 26px;margin-bottom:26px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(46rem 30rem at 88% -30%,rgba(18,181,201,.42),transparent 62%),
+  radial-gradient(40rem 28rem at 6% 130%,rgba(0,114,255,.46),transparent 60%),
+  radial-gradient(30rem 22rem at 62% 120%,rgba(124,77,255,.28),transparent 64%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:
+  repeating-linear-gradient(0deg,rgba(234,242,248,.05) 0 1px,transparent 1px 36px),
+  repeating-linear-gradient(90deg,rgba(234,242,248,.05) 0 1px,transparent 1px 36px)}
+.hero>*{position:relative;z-index:1}
+.hero h1{color:#fff;margin:12px 0 10px;font-size:clamp(26px,4.6vw,40px)}
+.hero .lead{color:#B9CEDD;max-width:62ch;margin:0 0 20px}
+.hero .badge{color:#7FD3E0;background:rgba(127,211,224,.14);border-color:rgba(127,211,224,.4);margin:0}
+.role-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rc-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7FD3E0;margin-right:4px}
+.role-chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:600;
+  color:#DCE9F2;background:rgba(234,242,248,.07);border:1px solid rgba(127,211,224,.28);transition:background .16s,border-color .16s,transform .16s}
+.role-chips label b{font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(127,211,224,.18);color:#9FE4EF}
+.role-chips label:hover{background:rgba(127,211,224,.16);transform:translateY(-1px)}
+.rc-hint{font-size:13.5px;color:#8FA9BB;margin:12px 0 0}
+#r-all:checked~.hero label[for="r-all"],
+#r-owner:checked~.hero label[for="r-owner"],
+#r-captain:checked~.hero label[for="r-captain"],
+#r-assistant:checked~.hero label[for="r-assistant"],
+#r-broker:checked~.hero label[for="r-broker"],
+#r-guest:checked~.hero label[for="r-guest"]{background:#fff;color:var(--hull);border-color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#r-all:checked~.hero label[for="r-all"] b,
+#r-owner:checked~.hero label[for="r-owner"] b,
+#r-captain:checked~.hero label[for="r-captain"] b,
+#r-assistant:checked~.hero label[for="r-assistant"] b,
+#r-broker:checked~.hero label[for="r-broker"] b,
+#r-guest:checked~.hero label[for="r-guest"] b{background:var(--sea);color:#fff}
+.vh:focus-visible~.hero .role-chips label{outline:none}
+#r-all:focus-visible~.hero label[for="r-all"],
+#r-owner:focus-visible~.hero label[for="r-owner"],
+#r-captain:focus-visible~.hero label[for="r-captain"],
+#r-assistant:focus-visible~.hero label[for="r-assistant"],
+#r-broker:focus-visible~.hero label[for="r-broker"],
+#r-guest:focus-visible~.hero label[for="r-guest"]{outline:2px solid #7FD3E0;outline-offset:3px}
+
+.sec{margin:0 0 30px;scroll-margin-top:var(--head)}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sec-h h2{margin:0;border:0;padding:0;font-size:21px}
+.sec-h .n{font-size:13px;color:var(--mut);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(268px,1fr))}
+.card{display:flex;flex-direction:column;gap:6px;padding:14px 15px;border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink);transition:transform .16s,box-shadow .16s,border-color .16s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,31,51,.12)}
+.card .t{font-weight:650;font-size:16px;line-height:1.35}
+.card .d{font-size:13.5px;color:var(--mut);line-height:1.5}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.card .tags i{font-style:normal;font-size:11px;font-weight:650;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:var(--foam);border:1px solid var(--line);color:var(--mut)}
+.s-team .card{border-left-color:var(--sea)} .s-team .dot{background:var(--sea)}
+.s-guests .card{border-left-color:var(--shallows)} .s-guests .dot{background:var(--shallows)}
+.s-client .card{border-left-color:var(--kelp)} .s-client .dot{background:var(--kelp)}
+.s-crew .card{border-left-color:var(--ext)} .s-crew .dot{background:var(--ext)}
+.s-prep .card{border-left-color:var(--buoy)} .s-prep .dot{background:var(--buoy)}
+.s-safety .card{border-left-color:var(--signal)} .s-safety .dot{background:var(--signal)}
+.s-app .card{border-left-color:var(--hull)} .s-app .dot{background:var(--hull)}
+.s-contracts .card{border-left-color:#8D6E63} .s-contracts .dot{background:#8D6E63}
+.s-legal .card{border-left-color:#546E7A} .s-legal .dot{background:#546E7A}
+
+#r-owner:checked~.doc-body .sec:not(.o-owner),#r-owner:checked~.doc-body .card:not(.r-owner),
+#r-captain:checked~.doc-body .sec:not(.o-captain),#r-captain:checked~.doc-body .card:not(.r-captain),
+#r-assistant:checked~.doc-body .sec:not(.o-assistant),#r-assistant:checked~.doc-body .card:not(.r-assistant),
+#r-broker:checked~.doc-body .sec:not(.o-broker),#r-broker:checked~.doc-body .card:not(.r-broker),
+#r-guest:checked~.doc-body .sec:not(.o-guest),#r-guest:checked~.doc-body .card:not(.r-guest){display:none}
+
+.hub-foot{border-top:1px solid var(--line);margin-top:8px;padding:20px 0 48px}
+.hub-foot .links{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:16px}
+.hub-foot .links a{display:flex;align-items:center;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--foam);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.hub-foot .links a:hover{border-color:var(--sea);color:var(--sea)}
