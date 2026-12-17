@@ -1,0 +1,279 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Проверка сайта DarDori</title>
+<style>
+:root{
+  --hull:#0B1F33;--abyss:#04121F;--ink:#12212F;--mut:#5A6B7B;
+  --sea:#0072FF;--shallows:#12B5C9;--kelp:#12A26B;--buoy:#F2A31B;--signal:#E23D2E;--ext:#7C4DFF;
+  --paper:#fff;--foam:#F4F7FA;--line:#DCE5EC;--grid:rgba(11,31,51,.045);
+}
+@media (prefers-color-scheme:dark){:root{--ink:#E8EFF5;--mut:#9FB1C1;--paper:#0C1A26;--foam:#12242F;--line:#22394A;--grid:rgba(159,177,193,.055)}}
+*{box-sizing:border-box;scrollbar-color:var(--sea) var(--foam);scrollbar-width:thin}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--foam)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--sea),var(--hull));border-radius:999px;border:2px solid var(--foam)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--shallows),var(--sea))}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(52rem 34rem at 108% -14%,rgba(18,181,201,.14),transparent 62%),
+ radial-gradient(46rem 32rem at -16% 112%,rgba(0,114,255,.13),transparent 62%),
+ repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 34px),
+ repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 34px),var(--paper)}
+a{color:var(--sea)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:var(--hull);color:#EAF2F8;box-shadow:0 8px 26px rgba(4,18,31,.22)}
+header::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--sea),var(--shallows) 26%,var(--kelp) 50%,var(--buoy) 74%,var(--signal))}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px}
+.hd h1{margin:0;font-size:19px;color:#fff;flex:1 1 220px}
+.hd .sub{display:block;font-size:12.5px;font-weight:400;color:#9FB6C8;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:10px;font:inherit;font-size:14.5px;font-weight:650;cursor:pointer;text-decoration:none;transition:transform .14s,filter .14s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:progress;transform:none}
+.btn-p{background:linear-gradient(135deg,var(--sea),var(--shallows));color:#fff}
+.btn-s{background:rgba(234,242,248,.12);color:#EAF2F8;border:1px solid rgba(127,211,224,.34)}
+main{padding:22px 0 60px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:16px}
+.tile{border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:12px;background:var(--paper);padding:12px 14px}
+.tile b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.tile.ok{border-left-color:var(--kelp)} .tile.ok b{color:var(--kelp)}
+.tile.warn{border-left-color:var(--buoy)} .tile.warn b{color:var(--buoy)}
+.tile.err{border-left-color:var(--signal)} .tile.err b{color:var(--signal)}
+.tile.tot{border-left-color:var(--ext)} .tile.tot b{color:var(--ext)}
+.bar{height:8px;border-radius:999px;background:var(--foam);border:1px solid var(--line);overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--shallows),var(--kelp));transition:width .25s}
+.status{font-size:13.5px;color:var(--mut);margin-bottom:18px;min-height:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:42px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chip b{font-size:12px;padding:2px 7px;border-radius:999px;background:var(--foam);color:var(--mut)}
+.chip[aria-pressed="true"]{background:var(--hull);color:#fff;border-color:var(--hull)}
+.chip[aria-pressed="true"] b{background:rgba(255,255,255,.2);color:#fff}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{border:1px solid var(--line);border-left:4px solid var(--mut);border-radius:12px;background:var(--paper);overflow:hidden}
+.row.ok{border-left-color:var(--kelp)} .row.warn{border-left-color:var(--buoy)} .row.err{border-left-color:var(--signal)} .row.wait{opacity:.6}
+.row summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;min-height:56px}
+.row summary::-webkit-details-marker{display:none}
+.code{font-size:12px;font-weight:800;padding:4px 9px;border-radius:6px;background:var(--foam);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.code.s2{color:var(--kelp);border-color:rgba(18,162,107,.4)} .code.s4{color:var(--signal);border-color:rgba(226,61,46,.4)}
+.path{flex:1 1 240px;min-width:0;font-size:14.5px;font-weight:600;word-break:break-all}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.tag.e{background:rgba(226,61,46,.13);color:var(--signal)} .tag.w{background:rgba(242,163,27,.16);color:#B26A00} .tag.o{background:rgba(18,162,107,.14);color:var(--kelp)}
+@media (prefers-color-scheme:dark){.tag.w{color:var(--buoy)}}
+.body{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.issue{padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.issue:last-child{border-bottom:0}
+.issue b{display:block;margin-bottom:3px}
+.issue.e b{color:var(--signal)} .issue.w b{color:#B26A00}
+@media (prefers-color-scheme:dark){.issue.w b{color:var(--buoy)}}
+.issue code{display:block;margin-top:5px;padding:8px 10px;border-radius:8px;background:var(--foam);border:1px solid var(--line);font-size:12.5px;word-break:break-word;white-space:pre-wrap}
+.issue a{font-size:13px}
+.empty{padding:40px 16px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+</style>
+</head><body>
+<header><div class="wrap hd">
+<h1>Проверка сайта DarDori<span class="sub">37 страниц · опечатки · ссылки · структура</span></h1>
+<button class="btn btn-s" id="dl" disabled>Скачать отчёт</button>
+<button class="btn btn-p" id="run">Проверить снова</button>
+</div></header>
+
+<main class="wrap">
+<div class="tiles">
+  <div class="tile tot"><b id="c-tot">0</b><span>Всего</span></div>
+  <div class="tile"><b id="c-done">0</b><span>Проверено</span></div>
+  <div class="tile ok"><b id="c-ok">0</b><span>Без замечаний</span></div>
+  <div class="tile warn"><b id="c-warn">0</b><span>Замечания</span></div>
+  <div class="tile err"><b id="c-err">0</b><span>Ошибки</span></div>
+</div>
+<div class="bar"><i id="prog"></i></div>
+<div class="status" id="status">Готов к проверке.</div>
+<div class="chips" id="chips">
+  <button class="chip" data-f="all" aria-pressed="true">Все <b>0</b></button>
+  <button class="chip" data-f="err" aria-pressed="false">Ошибки <b>0</b></button>
+  <button class="chip" data-f="warn" aria-pressed="false">Замечания <b>0</b></button>
+  <button class="chip" data-f="ok" aria-pressed="false">Без замечаний <b>0</b></button>
+</div>
+<div class="list" id="list"><div class="empty">Нажмите «Проверить снова».</div></div>
+<footer>Страница проверки не связана с документами, не индексируется и ничего не отслеживает: все запросы идут только к вашему сайту. После использования файл можно удалить.</footer>
+</main>
+
+<script>
+const PAGES=[
+"/docs/","/legal/",
+"/docs/team/team_rules.html","/docs/team/removal_rules.html",
+"/docs/guests/rules_onboard.html","/docs/guests/preboarding_tips.html",
+"/docs/client/captain_client_talk.html","/docs/client/assistant_client_talk.html",
+"/docs/client/creator_tips.html","/docs/client/owner_client_talk.html",
+"/docs/client/broker_client_talk.html","/docs/client/money_talks.html","/docs/client/conflict_client.html",
+"/docs/crew/owner_team_guide.html","/docs/crew/captain_team_guide.html",
+"/docs/crew/assistant_team_guide.html","/docs/crew/broker_team_guide.html",
+"/docs/prep/vessel_prep.html","/docs/prep/assistant_prep.html","/docs/prep/exit_docs.html",
+"/docs/prep/weather_go_nogo.html","/docs/prep/route_comms.html",
+"/docs/safety/safety_briefing.html","/docs/safety/emergency_actions.html",
+"/docs/app/orders_rules.html","/docs/app/fleet_rules.html","/docs/app/blacklist_rules.html",
+"/docs/contracts/framework_contracts.html",
+"/legal/terms_of_use.html","/legal/offer_platform.html","/legal/privacy_policy.html",
+"/legal/consent_text.html","/legal/client_consent.html","/legal/donation_terms.html",
+"/legal/liability_disclaimer.html","/legal/complaints_policy.html","/legal/about_app.html"
+];
+const ASSETS=["/assets/docs.css"];
+const CJK=/[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/g;
+const LATIN=[
+ [/\bkinds\b/gi,'латинское «kinds» в русском тексте'],
+ [/\bBoth\b/g,'латинское «Both» в русском тексте'],
+ [/\bpromptly\b/gi,'латинское «promptly» в русском тексте'],
+ [/\bTODO\b/g,'незакрытая пометка TODO'],
+ [/\bundefined\b/g,'служебное слово undefined'],
+ [/\bnull\b/g,'служебное слово null в тексте'],
+ [/\[срок\]/g,'незаполненный плейсхолдер [срок]']
+];
+const $=s=>document.querySelector(s);
+const list=$('#list'),statusEl=$('#status'),prog=$('#prog');
+let results=[],filter='all',running=false,report='';
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function textOf(html){
+  const d=new DOMParser().parseFromString(html,'text/html');
+  d.querySelectorAll('script,style').forEach(n=>n.remove());
+  return d.body?d.body.textContent:'';
+}
+function counts(){
+  const t=results.length,d=results.filter(r=>r.done).length,
+   e=results.filter(r=>r.level==='err').length,w=results.filter(r=>r.level==='warn').length,
+   o=results.filter(r=>r.level==='ok').length;
+  $('#c-tot').textContent=t;$('#c-done').textContent=d;$('#c-ok').textContent=o;
+  $('#c-warn').textContent=w;$('#c-err').textContent=e;
+  prog.style.width=(t?d/t*100:0)+'%';
+  const m={all:t,err:e,warn:w,ok:o};
+  document.querySelectorAll('.chip').forEach(c=>{c.querySelector('b').textContent=m[c.dataset.f]});
+}
+function render(){
+  const shown=results.filter(r=>filter==='all'||r.level===filter);
+  if(!shown.length){list.innerHTML='<div class="empty">В этой категории пока пусто.</div>';return}
+  list.innerHTML=shown.map(r=>{
+    const lvl=r.done?r.level:'wait';
+    const code=r.status===0?'—':r.status;
+    const cc=r.status===200?'s2':(r.status>=400||r.status===0?'s4':'');
+    const tags=r.issues.length
+      ? r.issues.map(i=>`<span class="tag ${i.k==='e'?'e':'w'}">${esc(i.t)}</span>`).join('')
+      : (r.done?'<span class="tag o">чисто</span>':'');
+    const body=r.issues.length?`<div class="body">${r.issues.map(i=>
+      `<div class="issue ${i.k}"><b>${esc(i.t)}</b>${i.d?esc(i.d):''}${i.s?`<code>${esc(i.s)}</code>`:''}${i.u?` <a href="${esc(i.u)}" target="_blank" rel="noopener">открыть →</a>`:''}</div>`).join('')}</div>`:'';
+    return `<details class="row ${lvl}"><summary><span class="code ${cc}">${code}</span><span class="path">${esc(r.url)}</span><span class="tags">${tags}</span></summary>${body}</details>`;
+  }).join('');
+}
+function add(r,k,t,d,s,u){r.issues.push({k,t,d:d||'',s:s||'',u:u||''});if(k==='e')r.hasE=true;else r.hasW=true}
+
+function inspect(r,html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const body=textOf(html);
+  if(!/<html[^>]+lang=["']ru["']/i.test(html)) add(r,'w','Нет lang="ru"','Поисковики и скринридеры неверно определяют язык.');
+  if(!doc.querySelector('meta[name="viewport"]')) add(r,'e','Нет meta viewport','На телефоне страница будет отрисована в десктопном масштабе.');
+  if(!doc.querySelector('title')?.textContent.trim()) add(r,'e','Пустой title','Вкладка и выдача останутся без названия.');
+  if(!doc.querySelector('meta[name="description"]')) add(r,'w','Нет meta description');
+  if(!doc.querySelector('link[href="/assets/docs.css"]')) add(r,'e','Не подключён /assets/docs.css','Страница откроется без оформления.');
+  const hasNew=doc.querySelector('.nav#menu'), hasOld=doc.querySelector('details.nav');
+  if(!hasNew&&!hasOld) add(r,'e','Нет меню «Все разделы»','Со страницы нельзя перейти в другие разделы.');
+  else if(hasOld&&!hasNew) add(r,'w','Старое меню на <details>','Не закрывается при переходе на якорь той же страницы. Замените блоком на :target.');
+  if(hasNew&&!doc.querySelector('.nav-shut')) add(r,'w','Нет кнопки «Закрыть меню»');
+  const cjk=body.match(CJK);
+  if(cjk){const uniq=[...new Set(cjk)].join('');const i=body.search(CJK);
+    add(r,'e','Иноязычные символы в тексте','Найдено: '+uniq,body.slice(Math.max(0,i-60),i+60).trim());}
+  LATIN.forEach(([re,name])=>{const m=body.match(re);
+    if(m){const i=body.search(re);add(r,'e',name,'Совпадений: '+m.length,body.slice(Math.max(0,i-60),i+60).trim())}});
+  if(/\s{3,}/.test(body)) add(r,'w','Лишние пробелы подряд');
+  const ids=[...doc.querySelectorAll('[id]')].map(n=>n.id);
+  const dup=ids.filter((v,i)=>ids.indexOf(v)!==i);
+  if(dup.length) add(r,'w','Повторяющиеся id','Якорь поведёт не туда: '+[...new Set(dup)].join(', '));
+  if(doc.querySelector('a[href="#top"]')&&!doc.getElementById('top')) add(r,'w','Ссылка «Наверх» без цели','Нет элемента с id="top".');
+  if(doc.querySelector('a[href="#_"]')===null&&hasNew) add(r,'w','Нет ссылки закрытия #_');
+  const self=r.url.replace(/\/$/,'');
+  [...doc.querySelectorAll('a[href]')].forEach(a=>{
+    const h=a.getAttribute('href');
+    if(!h||h.startsWith('#')||h.startsWith('mailto:')||h.startsWith('http')) return;
+    const abs=new URL(h,location.origin+r.url);
+    if(abs.pathname.replace(/\/$/,'')===self&&abs.hash==='') add(r,'w','Ссылка на саму себя',a.textContent.trim());
+    if(abs.origin===location.origin) links.add(abs.pathname);
+  });
+  const h1=doc.querySelectorAll('h1');
+  if(h1.length===0) add(r,'e','Нет заголовка h1');
+  if(h1.length>1) add(r,'w','Больше одного h1','Заголовков: '+h1.length);
+}
+
+const links=new Set();
+async function fetchOne(url){
+  try{
+    const res=await fetch(url,{cache:'no-store',redirect:'follow'});
+    const txt=await res.text();
+    return {status:res.status,txt};
+  }catch(e){return {status:0,txt:'',err:String(e)}}
+}
+
+async function run(){
+  if(running) return; running=true;
+  $('#run').disabled=true;$('#dl').disabled=true;links.clear();
+  results=[...ASSETS,...PAGES].map(u=>({url:u,status:null,done:false,level:'wait',issues:[],hasE:false,hasW:false}));
+  counts();render();
+  for(const r of results){
+    statusEl.textContent='Проверяю: '+r.url;
+    const {status,txt,err}=await fetchOne(r.url);
+    r.status=status;r.done=true;
+    if(status===0) add(r,'e','Запрос не выполнен',err||'Сеть недоступна или адрес не отвечает.');
+    else if(status===404) add(r,'e','404 — страницы нет','Файл не загружен на сайт или путь отличается.', '', r.url);
+    else if(status>=400) add(r,'e','HTTP '+status);
+    else if(r.url.endsWith('.css')){ if(!txt.trim()) add(r,'e','Пустой файл стилей'); }
+    else if(/Такой страницы нет/i.test(txt)) add(r,'e','Отдаётся страница 404','Файл отсутствует, GitHub Pages подставил заглушку.','',r.url);
+    else inspect(r,txt);
+    r.level=r.hasE?'err':(r.hasW?'warn':'ok');
+    counts();render();
+  }
+  const extra=[...links].filter(p=>!results.some(r=>r.url===p)&&!PAGES.includes(p)&&!ASSETS.includes(p));
+  for(const p of extra){
+    statusEl.textContent='Проверяю ссылку: '+p;
+    const r={url:p,status:null,done:false,level:'wait',issues:[],hasE:false,hasW:false};
+    results.push(r);
+    const {status,err}=await fetchOne(p);
+    r.status=status;r.done=true;
+    if(status!==200) add(r,'e','Битая внутренняя ссылка','HTTP '+(status||0)+(err?' · '+err:''),'На эту страницу ведут ссылки с других страниц.');
+    r.level=r.hasE?'err':'ok';
+    counts();render();
+  }
+  const e=results.filter(r=>r.level==='err').length,w=results.filter(r=>r.level==='warn').length;
+  statusEl.textContent=`Готово. Проверено ${results.length}. Ошибок: ${e}. Замечаний: ${w}.`;
+  buildReport();
+  $('#run').disabled=false;$('#dl').disabled=false;running=false;
+}
+function buildReport(){
+  const L=[];
+  L.push('Проверка сайта DarDori — '+new Date().toLocaleString('ru-RU'));
+  L.push('Проверено адресов: '+results.length);
+  L.push('Ошибок: '+results.filter(r=>r.level==='err').length+', замечаний: '+results.filter(r=>r.level==='warn').length);
+  L.push('='.repeat(60));
+  results.forEach(r=>{
+    L.push('');
+    L.push(`[${r.status||'—'}] ${r.url} — ${r.level==='ok'?'без замечаний':r.level.toUpperCase()}`);
+    r.issues.forEach(i=>{L.push('   • '+i.t+(i.d?' — '+i.d:''));if(i.s)L.push('     фрагмент: '+i.s)});
+  });
+  report=L.join('\n');
+}
+$('#run').addEventListener('click',run);
+$('#dl').addEventListener('click',()=>{
+  const b=new Blob([report],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='dardori-site-check.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  filter=c.dataset.f;
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
+  render();
+}));
+run();
+</script>
+</body></html>
