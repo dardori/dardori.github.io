@@ -277,3 +277,22 @@ h2.alarm{border-left-color:var(--signal)}
 .nav::-webkit-scrollbar-track{background:rgba(127,211,224,.10)}
 .nav::-webkit-scrollbar-thumb{background:#7FD3E0;border-radius:999px;border:2px solid var(--hull)}
 .nav::-webkit-scrollbar-thumb:hover{background:#fff}
+
+.st.arch{color:var(--mut)}
+
+.navbar{display:flex;flex-direction:column}
+.nav-open,.nav-shut{order:1;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:650;text-decoration:none}
+.nav-open{display:flex;color:#EAF2F8}
+.nav-shut{display:none;color:#7FD3E0}
+.nav-open .burger,.nav-shut .burger{flex:0 0 auto;position:relative;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.nav-shut .burger{box-shadow:none;transform:rotate(45deg)}
+.nav-shut .burger::after{content:"";position:absolute;inset:0;background:currentColor;transform:rotate(-90deg)}
+.nav-open::after,.nav-shut::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.nav-shut::after{transform:rotate(-135deg)}
+.nav{order:2;display:none;max-height:min(62vh,540px);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid rgba(127,211,224,.26);margin-top:2px}
+.nav:target{display:block}
+.nav:target ~ .nav-open{display:none}
+.nav:target ~ .nav-shut{display:flex}
+.nav ul{list-style:none;margin:0;padding:0}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 10px;font-size:15.5px;color:#DCE9F2;text-decoration:none;border-bottom:1px solid rgba(127,211,224,.16)}
+.nav a:hover{background:rgba(127,211,224,.14);color:#fff}
