@@ -249,3 +249,31 @@ h2.alarm{border-left-color:var(--signal)}
 .hub-foot .links{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:16px}
 .hub-foot .links a{display:flex;align-items:center;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--foam);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .hub-foot .links a:hover{border-color:var(--sea);color:var(--sea)}
+
+/* ===== Навигация: закрывается при любом переходе, без JS ===== */
+.navbar{display:flex;flex-direction:column}
+.nav-open,.nav-shut{order:1;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:650;text-decoration:none;letter-spacing:.01em}
+.nav-open{display:flex;color:#EAF2F8}
+.nav-shut{display:none;color:#7FD3E0}
+.nav-open:hover,.nav-shut:hover{color:#fff}
+.nav-open .burger,.nav-shut .burger{flex:0 0 auto;position:relative;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;transition:box-shadow .18s,transform .18s}
+.nav-shut .burger{height:2px;background:currentColor;box-shadow:none;transform:rotate(45deg)}
+.nav-shut .burger::after{content:"";position:absolute;inset:0;background:currentColor;transform:rotate(-90deg)}
+.nav-open::after,.nav-shut::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s}
+.nav-shut::after{transform:rotate(-135deg)}
+.nav{order:2;display:none;max-height:min(62vh,540px);overflow-y:auto;overscroll-behavior:contain;
+  border-top:1px solid rgba(127,211,224,.26);margin-top:2px;
+  scrollbar-color:#7FD3E0 rgba(127,211,224,.12);scrollbar-width:thin}
+.nav:target{display:block;animation:navIn .18s ease-out}
+@keyframes navIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nav:target{animation:none}}
+.nav:target ~ .nav-open{display:none}
+.nav:target ~ .nav-shut{display:flex}
+.nav ul{list-style:none;margin:0;padding:0}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 10px;font-size:15.5px;color:#DCE9F2;text-decoration:none;border-bottom:1px solid rgba(127,211,224,.16)}
+.nav a:last-child{border-bottom:0}
+.nav a:hover,.nav a:focus-visible{background:rgba(127,211,224,.14);color:#fff}
+.nav::-webkit-scrollbar{width:8px}
+.nav::-webkit-scrollbar-track{background:rgba(127,211,224,.10)}
+.nav::-webkit-scrollbar-thumb{background:#7FD3E0;border-radius:999px;border:2px solid var(--hull)}
+.nav::-webkit-scrollbar-thumb:hover{background:#fff}
