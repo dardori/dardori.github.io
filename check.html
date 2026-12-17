@@ -180,14 +180,21 @@ function inspect(r,html){
   if(!doc.querySelector('link[href="/assets/docs.css"]')) add(r,'e','Не подключён /assets/docs.css','Страница откроется без оформления.');
   const hasNew=doc.querySelector('.nav#menu'), hasOld=doc.querySelector('details.nav');
   if(!hasNew&&!hasOld) add(r,'e','Нет меню «Все разделы»','Со страницы нельзя перейти в другие разделы.');
-  else if(hasOld&&!hasNew) add(r,'w','Старое меню на <details>','Не закрывается при переходе на якорь той же страницы. Замените блоком на :target.');
+  else if(hasOld&&!hasNew){
+    const selfPath=r.url.replace(/\/$/,'');
+    const samePage=[...doc.querySelectorAll('details.nav a[href]')].filter(a=>{
+      const abs=new URL(a.getAttribute('href')||'',location.origin+r.url);
+      return abs.pathname.replace(/\/$/,'')===selfPath&&abs.hash;
+    });
+    if(samePage.length) add(r,'w','Меню не закрывается на якорях этой же страницы','Замените блок меню на вариант с :target.');
+  }
   if(hasNew&&!doc.querySelector('.nav-shut')) add(r,'w','Нет кнопки «Закрыть меню»');
   const cjk=body.match(CJK);
   if(cjk){const uniq=[...new Set(cjk)].join('');const i=body.search(CJK);
     add(r,'e','Иноязычные символы в тексте','Найдено: '+uniq,body.slice(Math.max(0,i-60),i+60).trim());}
   LATIN.forEach(([re,name])=>{const m=body.match(re);
     if(m){const i=body.search(re);add(r,'e',name,'Совпадений: '+m.length,body.slice(Math.max(0,i-60),i+60).trim())}});
-  if(/\s{3,}/.test(body)) add(r,'w','Лишние пробелы подряд');
+  if(/[а-яё] {2,}[а-яё]/i.test(body)) add(r,'w','Двойной пробел между словами');
   const ids=[...doc.querySelectorAll('[id]')].map(n=>n.id);
   const dup=ids.filter((v,i)=>ids.indexOf(v)!==i);
   if(dup.length) add(r,'w','Повторяющиеся id','Якорь поведёт не туда: '+[...new Set(dup)].join(', '));
@@ -198,7 +205,7 @@ function inspect(r,html){
     const h=a.getAttribute('href');
     if(!h||h.startsWith('#')||h.startsWith('mailto:')||h.startsWith('http')) return;
     const abs=new URL(h,location.origin+r.url);
-    if(abs.pathname.replace(/\/$/,'')===self&&abs.hash==='') add(r,'w','Ссылка на саму себя',a.textContent.trim());
+    if(abs.pathname.replace(/\/$/,'')===self&&abs.hash===''&&!a.closest('.nav,details.nav,.navbar')) add(r,'w','Ссылка на саму себя',a.textContent.trim());
     if(abs.origin===location.origin) links.add(abs.pathname);
   });
   const h1=doc.querySelectorAll('h1');
